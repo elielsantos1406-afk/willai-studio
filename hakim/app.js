@@ -8,7 +8,7 @@
   const fallbackPhoto = 'https://raw.githubusercontent.com/elielsantos1406-afk/willai-studio/main/hakim/assets/placeholder.svg';
   const defaultCover = 'https://raw.githubusercontent.com/elielsantos1406-afk/willai-studio/main/hakim/assets/hero.png';
   const heroVideo = $('hero-video');
-  const defaultVideo = '';
+  const defaultVideo = 'https://raw.githubusercontent.com/elielsantos1406-afk/willai-studio/main/hakim/assets/capa.mp4';
   if (heroVideo) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = navigator.connection && navigator.connection.saveData;
@@ -23,7 +23,7 @@
       });
     }
   }
-  let restaurant = {name: 'Hakim', whatsapp: '5522999197179', hero_url: defaultCover, hero_video_url: defaultVideo, hero_media_type:'image'};
+  let restaurant = {name: 'Hakim', whatsapp: '5522999197179', hero_url: defaultCover, hero_video_url: defaultVideo, hero_media_type:'video'};
   let products = [], category = 'Todos', cart = [], active = null;
 
   async function get(path) {
