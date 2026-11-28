@@ -23,4 +23,8 @@
 /studio/ /studio/index.html 200
 /portal /portal/index.html 200
 /portal/ /portal/index.html 200
+/hakim /hakim/index.html 200
+/hakim/ /hakim/index.html 200
+/hakim/admin /hakim/admin/index.html 200
+/hakim/admin/ /hakim/admin/index.html 200
 /* /index.html 200
