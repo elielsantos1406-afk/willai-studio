@@ -217,7 +217,7 @@
       }
     }
     const items = [...grouped.values()].map(({item, quantity, total}) => {
-      const lines = [`*${quantity}x ${item.product.name}* — ${money(total)}`];
+      const lines = [`- *${quantity}x ${item.product.name}* — ${money(total)}`];
       if (item.extras?.length) lines.push(`   + ${item.extras.map(extra => `${extra.name} (${money(extra.price)})`).join(', ')}`);
       if (item.note) lines.push(`   Obs.: ${item.note}`);
       return lines.join('\n');
@@ -227,18 +227,14 @@
     const deliveryPending = isDelivery && fee === null;
     const total = money(sum() + (fee ?? 0));
     const message = [
-      '🔔 *NOVO PEDIDO*',
-      `*${restaurant.name || 'Restaurante'}*`,
-      '',
+      `🔔 *NOVO PEDIDO | ${restaurant.name || 'Restaurante'}*`,
       '',
       `*Cliente:* ${customer}`,
-      '',
       items,
-      '',
       `*Total:* ${total}${deliveryPending ? ' (taxa de entrega à parte)' : ''}`,
+      '',
       `*Forma de pagamento:* ${$('payment').value}`,
       ...(notes ? ['', `*Observações:* ${notes}`] : []),
-      '',
       ...(isDelivery ? [
         '*Para entrega*',
         `*Taxa de entrega:* ${fee === null ? 'A confirmar' : money(fee)}`,
