@@ -371,3 +371,62 @@ footer a{color:#fff!important;text-decoration:underline;text-underline-offset:3p
 .item.no-photo .item-bottom{padding-top:8px}
 .item.no-photo .item-price{font-size:20px}
 @media(max-width:760px){.item.no-photo{min-height:135px;height:auto!important}.item.no-photo .item-body{padding:16px}.item.no-photo h3{font-size:17px}.item.no-photo p{font-size:14px}}
+
+
+/* Hakim — capa em vídeo: nenhuma imagem inicial, transição contínua ao cardápio. */
+.hero{
+  background:linear-gradient(125deg,#f6b916 0%,#d90a0a 68%,#9f0707 100%)!important;
+  isolation:isolate;
+}
+.hero-photo{display:none}
+.hero-video{
+  z-index:0;
+  object-fit:cover;
+  object-position:center center;
+  transition:opacity .65s ease!important;
+}
+.hero-video.is-playing{opacity:1}
+.hero-shade{
+  z-index:1!important;
+  background:linear-gradient(180deg,rgba(34,6,2,.16) 0%,transparent 36%,transparent 70%,rgba(255,249,239,.05) 100%)!important;
+}
+/* O último trecho do vídeo se dissolve no exato fundo da seção seguinte. */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 -1px;
+  height:48%;
+  background:linear-gradient(to bottom,rgba(255,249,239,0) 0%,rgba(255,249,239,.09) 28%,rgba(255,249,239,.55) 66%,#fff9ef 100%)!important;
+  z-index:2!important;
+  pointer-events:none;
+}
+.hero-trigger{z-index:3}
+.menu-section{background:#fff9ef!important}
+.hero-caption,.hero-hint{
+  position:absolute;
+  left:16px!important;
+  right:16px!important;
+  bottom:max(26px,calc(18px + env(safe-area-inset-bottom)))!important;
+  max-width:none!important;
+  width:auto!important;
+  display:block;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+  color:#5e140d!important;
+  text-shadow:none!important;
+  text-align:center;
+  font-family:Outfit,system-ui,sans-serif;
+  font-size:clamp(17px,4.6vw,21px)!important;
+  font-weight:850!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+  opacity:1!important;
+  animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}.hero{background:linear-gradient(135deg,#ffbe13,#d90000)!important}}
