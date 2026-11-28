@@ -232,15 +232,18 @@ body{background:#14110e;color:#f5efdf}
 .category{background:#29221b;color:#f3eada;border-color:#493a2a}
 .category.active{background:#e8aa42;border-color:#e8aa42;color:#17110a}
 .highlight-title{background:#261e16;color:#fff;border:1px solid #4b3521}
+.highlight-title h2{color:#fff5e7}
 .highlight-title span{color:#c5b6a4}
 .feature{border:1px solid #56412b;background:#211910}
 .feature .feature-text small{color:#ffd492}
 .item{background:#211b16;border-color:#3b3026;color:#f8f0e5;box-shadow:0 14px 30px #0003}
+.item h3{color:#fff4e4}
 .item p{color:#c6b7a5}
 .item .item-price{color:#f2c16e}
 .add-button,.checkout-button,.add-to-cart{background:#e8aa42!important;color:#18120c!important}
-.product-header h2,.group-heading h2{color:#fff1dc}
+.product-header h2,.group-heading h2,.group-heading h3{color:#fff1dc}
 .menu-search,.menu-search input{background:#231d17;color:#fff;border-color:#443426}
+.menu-search input::placeholder{color:#b9aa99;opacity:1}
 .floating-cart{background:#e8aa42;color:#17100a}
 footer{background:#100d0a;color:#c9bfb0;border-color:#382819}
 footer img{width:115px;max-height:100px;object-fit:contain}
