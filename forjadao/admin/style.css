@@ -16,3 +16,12 @@ dialog{max-height:90dvh;overscroll-behavior:contain}
 /* Prévia da mídia escolhida sem estourar o painel no celular. */
 .image-upload video{width:110px;height:150px;object-fit:contain;background:#17120f;border-radius:10px;flex:none}
 @media(max-width:560px){.image-upload video{width:86px;height:138px}.image-upload label{min-width:0}.image-upload input[type=file]{max-width:100%}}
+
+/* Logo oficial branca: sem placa branca e sem ultrapassar o cabeçalho. */
+.admin-top{min-height:76px;height:auto}
+.admin-top>div{min-width:0;gap:12px}
+.admin-top img{display:block;width:70px;height:62px;max-width:70px;flex:0 0 70px;object-fit:contain;background:transparent;padding:0;border:0;border-radius:0}
+.admin-top span{color:#f8f5ee;line-height:1.25}
+.login-card img{width:170px;height:140px;max-height:none;object-fit:contain;background:#181613;border-radius:14px;padding:12px}
+#logo-preview{background:#181613;padding:8px;object-fit:contain}
+@media(max-width:560px){.admin-top{min-height:72px;padding:7px 15px}.admin-top img{width:60px;height:58px;max-width:60px;flex-basis:60px}.admin-top span{font-size:13px}.admin-top button{flex:none}}
