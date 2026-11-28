@@ -246,7 +246,7 @@ body{background:#14110e;color:#f5efdf}
 .menu-search input::placeholder{color:#b9aa99;opacity:1}
 .floating-cart{background:#e8aa42;color:#17100a}
 footer{background:#100d0a;color:#c9bfb0;border-color:#382819}
-footer img{width:115px;max-height:100px;object-fit:contain}
+footer img{width:118px;height:auto;max-height:94px;object-fit:contain;background:transparent;padding:0;border-radius:0;filter:drop-shadow(0 2px 5px #0007)}
 
 /* Sacola e modal de produto: superfícies claras não herdam o texto claro do cardápio. */
 .drawer,.product-dialog{background:#fff;color:#211b16}
