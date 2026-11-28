@@ -361,3 +361,13 @@ footer a{color:#fff!important;text-decoration:underline;text-underline-offset:3p
  .item p{color:#665a50!important}
  .item-price{color:#b52712!important}
 }
+
+/* Cartões sem fotografia: leitura imediata, sem repetir a logo 94 vezes. */
+.item.no-photo{min-height:145px;height:auto!important;border-left:5px solid #f0ae20!important}
+.item.no-photo .photo-wrap{display:none!important}
+.item.no-photo .item-body{padding:18px 19px;min-width:0}
+.item.no-photo h3{font-size:18px;line-height:1.18}
+.item.no-photo p{font-size:14px;min-height:0;line-height:1.42;margin-bottom:12px}
+.item.no-photo .item-bottom{padding-top:8px}
+.item.no-photo .item-price{font-size:20px}
+@media(max-width:760px){.item.no-photo{min-height:135px;height:auto!important}.item.no-photo .item-body{padding:16px}.item.no-photo h3{font-size:17px}.item.no-photo p{font-size:14px}}
