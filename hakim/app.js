@@ -6,7 +6,7 @@
   const money = n => Number(n).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
   const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
   const fallbackPhoto = base + 'assets/placeholder.svg';
-  const defaultCover = base + 'assets/hero.png';
+  const defaultCover = 'https://raw.githubusercontent.com/elielsantos1406-afk/willai-studio/main/hakim/assets/hero.png';
   const heroVideo = $('hero-video');
   const defaultVideo = '';
   if (heroVideo) {
