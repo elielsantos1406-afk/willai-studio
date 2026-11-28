@@ -247,4 +247,19 @@ body{background:#14110e;color:#f5efdf}
 .floating-cart{background:#e8aa42;color:#17100a}
 footer{background:#100d0a;color:#c9bfb0;border-color:#382819}
 footer img{width:115px;max-height:100px;object-fit:contain}
+
+/* Sacola e modal de produto: superfícies claras não herdam o texto claro do cardápio. */
+.drawer,.product-dialog{background:#fff;color:#211b16}
+.drawer-head{background:#fff;color:#211b16;border-bottom-color:#e7e0d7}
+.drawer-head h2,.drawer-head strong,.drawer-head button{color:#211b16}
+.cart-items,.cart-item,.cart-item strong,.cart-item .item-price{color:#211b16}
+.cart-item p{color:#756c61}
+.cart-item button{color:#b83d1e}
+.checkout-form,.checkout-form label,.total-row,.total-row strong{color:#211b16}
+.checkout-form input,.checkout-form select,.checkout-form textarea,.dialog-content textarea{background:#fff;color:#211b16;border-color:#b8aea2}
+.checkout-form input::placeholder,.checkout-form textarea::placeholder,.dialog-content textarea::placeholder{color:#756e65;opacity:1}
+.checkout-form small,.checkout-form .optional,.checkout-form .cep-feedback{color:#655d54}
+.dialog-content,.dialog-content h2,.dialog-content label,.option-line{color:#211b16}
+.dialog-content p{color:#675d53}
+.dialog-close{color:#211b16}
 @media(max-width:620px){.hero-copy h1{font-size:clamp(37px,9.5vw,54px)}.hero-copy img{width:min(170px,44vw);height:clamp(135px,20svh,180px)}.hero-photo{object-position:center 58%}}
