@@ -198,8 +198,6 @@
     const addr=id=>$(id).value.trim();
     if(isDelivery && !['delivery-street','delivery-number','delivery-neighborhood','delivery-city','delivery-state'].every(id=>addr(id)))return alert('Para entrega, preencha rua, número, bairro, cidade e UF. O CEP é opcional.');
     const address=isDelivery?`${addr('delivery-street')}, ${addr('delivery-number')}${addr('delivery-complement')?', '+addr('delivery-complement'):''} — ${addr('delivery-neighborhood')} — ${addr('delivery-city')}/${addr('delivery-state').toUpperCase()}${addr('delivery-cep')?' — CEP '+addr('delivery-cep'):''}`:'';
-    const phone=String(restaurant.whatsapp||'').replace(/\D/g,'');
-    if (!/^\d{12,13}$/.test(phone)) return alert('O restaurante ainda não configurou o WhatsApp para pedidos.');
     const parts=cart.map((item,i)=>{
       const lines=[`*${i+1}. ${item.product.name}* — ${money(item.price)}`];
       if(item.extras.length)lines.push(...item.extras.map(extra=>`   + ${extra.name} (${money(extra.price)})`));
@@ -227,7 +225,8 @@
       '',
       '_Prévia demonstrativa: confirme itens e preços com o restaurante. Cardápio por WillAI._'
     ].join('\n');
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+    // Este cardápio é usado em anúncios da WillAI: nunca enviar pedidos ao estabelecimento.
+    alert('DEMONSTRAÇÃO WILLAI — O pedido foi montado com sucesso!\n\nEste é um modelo de apresentação. Nenhuma mensagem foi enviada à hamburgueria.\n\n' + message.replace(/\*/g, ''));
   }
   function reveal() {
     const watcher = new IntersectionObserver(entries => entries.forEach(entry => {if(entry.isIntersecting){entry.target.classList.add('visible');watcher.unobserve(entry.target);}}),{threshold:.07});
