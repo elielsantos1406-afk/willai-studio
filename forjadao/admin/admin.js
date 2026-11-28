@@ -173,7 +173,10 @@
     $('login-message').textContent='Verificando acesso...';
     try{
       const identifier=$('email').value.trim();
-      const email=identifier.toLocaleLowerCase('pt-BR').replace(/\s+/g,' ')==='teste eliel'?'teste-eliel-cardapio@willai.com.br':identifier;
+      const normalized=identifier.toLocaleLowerCase('pt-BR').replace(/\s+/g,' ');
+      const email=normalized==='forjadão adm'||normalized==='forjadao adm'
+        ? 'elielsantos1406+forjadao@gmail.com'
+        : normalized==='teste eliel'?'teste-eliel-cardapio@willai.com.br':identifier;
       const data=await authRequest('token?grant_type=password',{email,password:$('password').value});
       session={...data,expires_at:Math.floor(Date.now()/1000)+data.expires_in};
       sessionStorage.setItem(authKey,JSON.stringify(session));
