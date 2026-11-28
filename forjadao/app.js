@@ -65,10 +65,10 @@
       $('hero-product').hidden = false;
       $('hero-product').onerror = () => { $('hero-product').hidden = true; };
     }
-    if (restaurant.logo_url) {
-      $('hero-logo').src = restaurant.logo_url;
-      document.querySelector('footer img').src = restaurant.logo_url;
-    }
+    const chosenLogo = !restaurant.logo_url || restaurant.logo_url.endsWith('/brand.svg')
+      ? base + 'assets/logo-oficial.png' : restaurant.logo_url;
+    $('hero-logo').src = chosenLogo;
+    document.querySelector('footer img').src = chosenLogo;
     const methods = $('fulfillment');
     methods.innerHTML = [restaurant.pickup_enabled !== false ? '<option value="Retirada">Retirar no local</option>' : '', restaurant.delivery_enabled !== false ? '<option value="Entrega">Receber por entrega</option>' : ''].join('');
     configureDeliveryBands();

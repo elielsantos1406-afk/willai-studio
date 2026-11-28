@@ -60,10 +60,11 @@
     f.elements.remove_hero_product.checked=false;
     $('cover-preview').src=restaurant.hero_url||'/forjadao/assets/burger-2.png';
     $('cover-video-preview').src=restaurant.hero_video_url||'';
-    $('logo-preview').src=restaurant.logo_url||'/forjadao/assets/logo-oficial.png';
+    const chosenLogo=!restaurant.logo_url||restaurant.logo_url.endsWith('/brand.svg')?'/forjadao/assets/logo-oficial.png':restaurant.logo_url;
+    $('logo-preview').src=chosenLogo;
     $('hero-product-preview').src=restaurant.hero_product_url||'';
     $('hero-product-preview').hidden=!restaurant.hero_product_url;
-    document.querySelectorAll('.admin-top img,.login-card img').forEach(img=>{img.src=restaurant.logo_url||'/forjadao/assets/logo-oficial.png';});
+    document.querySelectorAll('.admin-top img,.login-card img').forEach(img=>{img.src=chosenLogo;});
   }
   function toggleCoverMode() {
     const video=$('settings-form').elements.hero_media_type.value==='video';
