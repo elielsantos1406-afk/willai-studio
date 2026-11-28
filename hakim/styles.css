@@ -285,3 +285,8 @@ footer img{width:60px;height:60px;object-fit:cover;object-position:center;border
 .cart-items,.checkout-form,.drawer-head{background:#fff!important;color:#251c17!important}
 button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#d90000}
 @media(max-width:650px){.hero{height:100svh;min-height:0}.hero-copy h1{font-size:clamp(35px,9vw,52px)}}
+
+/* A capa é a própria arte HK: sem textos sobre a coroa */
+.hero-copy{display:none!important}
+.hero-caption{background:#fff!important;color:#ad0000!important;opacity:1!important;box-shadow:0 8px 26px #3b000044;text-shadow:none!important;padding:15px 25px!important}
+.hero-photo{object-position:center center}
