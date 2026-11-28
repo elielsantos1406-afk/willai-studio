@@ -192,42 +192,56 @@
       $('delivery-number').focus();
     }catch {status.textContent='Não foi possível consultar o CEP. Preencha manualmente.';}
   }
-  function checkout(){
+  function checkout() {
     if (!cart.length) return alert('Adicione um produto.');
     if (!$('fulfillment').value) return alert('O restaurante ainda não configurou uma forma de recebimento.');
-    const isDelivery=$('fulfillment').value==='Entrega';
-    const tiers=deliveryTiers();
-    if(isDelivery&&tiers.length&&!$('distance-band').value)return alert('Selecione a faixa aproximada de distância da entrega.');
-    const fee=deliveryFee();
-    const addr=id=>$(id).value.trim();
-    if(isDelivery && !['delivery-street','delivery-number','delivery-neighborhood','delivery-city','delivery-state'].every(id=>addr(id)))return alert('Para entrega, preencha rua, número, bairro, cidade e UF. O CEP é opcional.');
-    const address=isDelivery?`${addr('delivery-street')}, ${addr('delivery-number')}${addr('delivery-complement')?', '+addr('delivery-complement'):''} — ${addr('delivery-neighborhood')} — ${addr('delivery-city')}/${addr('delivery-state').toUpperCase()}${addr('delivery-cep')?' — CEP '+addr('delivery-cep'):''}`:'';
-    const parts=cart.map((item,i)=>{
-      const lines=[`*${i+1}. ${item.product.name}* — ${money(item.price)}`];
-      if(item.extras.length)lines.push(...item.extras.map(extra=>`   + ${extra.name} (${money(extra.price)})`));
-      if(item.note)lines.push(`   Obs.: ${item.note}`);
+    const isDelivery = $('fulfillment').value === 'Entrega';
+    const tiers = deliveryTiers();
+    if (isDelivery && tiers.length && !$('distance-band').value) return alert('Selecione a faixa aproximada de distância da entrega.');
+    const fee = deliveryFee();
+    const addr = id => $(id).value.trim();
+    if (isDelivery && !['delivery-street', 'delivery-number', 'delivery-neighborhood', 'delivery-city', 'delivery-state'].every(id => addr(id))) return alert('Para entrega, preencha rua, número, bairro, cidade e UF. O CEP é opcional.');
+    const address = isDelivery ? `${addr('delivery-street')}, ${addr('delivery-number')}${addr('delivery-complement') ? ', ' + addr('delivery-complement') : ''} — ${addr('delivery-neighborhood')} — ${addr('delivery-city')}/${addr('delivery-state').toUpperCase()}${addr('delivery-cep') ? ' — CEP ' + addr('delivery-cep') : ''}` : '';
+    const grouped = new Map();
+    for (const item of cart) {
+      const unitPrice = Number(item.price);
+      const extras = Array.isArray(item.extras) ? item.extras : [];
+      const extrasSignature = extras.map(extra => [extra.name, Number(extra.price)]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+      const key = JSON.stringify([item.product.id ?? item.product.name, unitPrice, extrasSignature, item.note || '']);
+      const group = grouped.get(key);
+      if (group) {
+        group.quantity += 1;
+        group.total += unitPrice;
+      } else {
+        grouped.set(key, {item, quantity: 1, total: unitPrice});
+      }
+    }
+    const items = [...grouped.values()].map(({item, quantity, total}) => {
+      const lines = [`• *${quantity}x ${item.product.name}* — ${money(total)}`];
+      if (item.extras?.length) lines.push(`   ↳ Adicionais: ${item.extras.map(extra => `${extra.name} (${money(extra.price)})`).join(', ')}`);
+      if (item.note) lines.push(`   ↳ Obs.: ${item.note}`);
       return lines.join('\n');
-    }).join('\n\n');
-    const customer=$('customer-name').value.trim()||'Não informado';
-    const notes=$('delivery-address').value.trim();
-    const message=[
-      `*PEDIDO | ${restaurant.name || 'Cardápio'}*`,
+    }).join('\n');
+    const customer = $('customer-name').value.trim() || 'Não informado';
+    const notes = $('delivery-address').value.trim();
+    const deliveryPending = isDelivery && fee === null;
+    const total = money(sum() + (fee ?? 0));
+    const message = [
+      `🔔 *NOVO PEDIDO — ${restaurant.name || 'Restaurante'}*`,
       '',
-      `*Cliente:* ${customer}`,
-      `*Recebimento:* ${isDelivery?'Entrega':'Retirada no local'}`,
-      ...(isDelivery?[`*Endereço:* ${address}`]:[]),
+      `👤 *Cliente:* ${customer}`,
+      `📦 *Recebimento:* ${isDelivery ? 'Entrega' : 'Retirada no local'}`,
+      ...(isDelivery ? [`📍 *Endereço:* ${address}`] : []),
       '',
-      '*ITENS DO PEDIDO*',
-      parts,
+      '🛒 *ITENS DO PEDIDO*',
+      items,
       '',
-      `*Produtos:* ${money(sum())}`,
-      ...(isDelivery?[`*Taxa de entrega:* ${fee===null?'A confirmar pelo restaurante':money(fee)}`]:[]),
-      `*${isDelivery&&fee===null?'SUBTOTAL DOS PRODUTOS':'TOTAL ESTIMADO'}: ${money(sum()+(fee||0))}*`,
-      ...(isDelivery&&tiers.length?[`*Distância informada:* ${$('distance-band').selectedOptions[0]?.textContent||'A confirmar'}`,'_Distância e taxa sujeitas à confirmação do restaurante._']:[]),
-      `*Pagamento:* ${$('payment').value}`,
-      ...(notes?[`*Observações gerais:* ${notes}`]:[]),
-      '',
-      '_Pedido montado no cardápio digital da Hakim. Desenvolvido por WillAI._'
+      '────────────',
+      `💰 *TOTAL${deliveryPending ? ' (sem frete)' : ''}: ${total}*`,
+      ...(isDelivery ? [`🚚 *Taxa de entrega:* ${fee === null ? 'A confirmar' : money(fee)}`] : []),
+      ...(isDelivery && tiers.length ? [`📏 *Distância:* ${$('distance-band').selectedOptions[0]?.textContent || 'A confirmar'}`] : []),
+      `💳 *Pagamento:* ${$('payment').value}`,
+      ...(notes ? [`📝 *Observações:* ${notes}`] : [])
     ].join('\n');
     const whatsapp = String(restaurant.whatsapp || '').replace(/\D/g, '');
     if (!/^\d{12,15}$/.test(whatsapp)) return alert('O WhatsApp da Hakim ainda não está configurado corretamente. Avise o restaurante.');
