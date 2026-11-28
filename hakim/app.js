@@ -43,9 +43,10 @@
       try { products = await (await fetch(base + 'products-fallback.json')).json(); }
       catch { products = []; }
     }
-    $('hero-photo').src = restaurant.hero_url || defaultCover;
-    // No modo vídeo, começa pelo degradê; não mostra uma foto antes do primeiro frame.
-    $('hero-photo').style.display = restaurant.hero_media_type === 'video' && heroVideo?.isConnected ? 'none' : 'block';
+    // A mídia inicial é o vídeo; a imagem só é requisitada em modo foto ou acessibilidade.
+    const showCoverPhoto = restaurant.hero_media_type !== 'video' || !heroVideo?.isConnected;
+    $('hero-photo').style.display = showCoverPhoto ? 'block' : 'none';
+    if (showCoverPhoto) $('hero-photo').src = restaurant.hero_url || defaultCover;
     if (heroVideo && heroVideo.isConnected) {
       heroVideo.classList.remove('is-playing');
       if (restaurant.hero_media_type === 'video' && (restaurant.hero_video_url || defaultVideo)) {
