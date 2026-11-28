@@ -81,7 +81,7 @@
       img.addEventListener('error', () => {if (img.src !== location.origin + fallbackPhoto) img.src = fallbackPhoto;}, {once: true});
     });
   }
-  function groups() { return ['Todos', 'Combos', 'Hambúrgueres', 'Acompanhamentos', 'Bebidas', ...new Set(products.map(p => p.category).filter(c => !['Combos','Hambúrgueres','Acompanhamentos','Bebidas'].includes(c)))]; }
+  function groups() { return ['Todos', ...new Set(products.map(p => p.category).filter(Boolean))]; }
   function drawCategories() {
     $('categories').innerHTML = groups().map(c => `<button class="category ${c === category ? 'active' : ''}" data-category="${safe(c)}">${safe(c)}</button>`).join('');
     $('categories').querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
