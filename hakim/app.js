@@ -44,6 +44,8 @@
       catch { products = []; }
     }
     $('hero-photo').src = restaurant.hero_url || defaultCover;
+    // No modo vídeo, começa pelo degradê; não mostra uma foto antes do primeiro frame.
+    $('hero-photo').style.display = restaurant.hero_media_type === 'video' && heroVideo?.isConnected ? 'none' : 'block';
     if (heroVideo && heroVideo.isConnected) {
       heroVideo.classList.remove('is-playing');
       if (restaurant.hero_media_type === 'video' && (restaurant.hero_video_url || defaultVideo)) {
@@ -59,7 +61,8 @@
     $('hero-eyebrow').textContent = restaurant.hero_eyebrow || 'BEM-VINDO';
     const headline = restaurant.hero_headline || '';
     $('hero-headline').textContent = !headline || headline === 'Seu próximo favorito está aqui.' ? 'A realeza do sabor.' : headline;
-    $('hero-caption').textContent = restaurant.hero_caption || 'Toque na tela para começar';
+    const caption = restaurant.hero_caption || '';
+    $('hero-caption').textContent = !caption || /toque|começar/i.test(caption) ? 'Clique aqui e faça seu pedido' : caption;
     if (restaurant.hero_product_url) {
       $('hero-product').src = restaurant.hero_product_url;
       $('hero-product').hidden = false;
