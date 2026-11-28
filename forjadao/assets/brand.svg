@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190" role="img" aria-label="Forjadão Hamburgueria">
+<rect width="500" height="190" fill="none"/>
+<g fill="#f0b34b"><path d="M86 26c-42 0-65 29-67 64h134c-2-35-25-64-67-64Zm-45 79h90c4 0 8 4 8 8s-4 8-8 8H41c-4 0-8-4-8-8s4-8 8-8Zm0 29h90l-8 17H49z"/><path d="m49 74 12-7 6 11 11-16 10 15 11-11 14 9" fill="none" stroke="#17110d" stroke-width="8" stroke-linecap="round"/></g>
+<text x="178" y="94" font-family="Arial,sans-serif" font-size="55" font-weight="900" letter-spacing="-2" fill="#fff">FORJADÃO</text>
+<text x="181" y="129" font-family="Arial,sans-serif" font-size="20" letter-spacing="7" font-weight="800" fill="#f0b34b">HAMBURGUERIA</text>
+</svg>

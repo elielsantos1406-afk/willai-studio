@@ -1,0 +1,8 @@
+[
+ {"id":101,"name":"Burger artesanal","description":"Pão macio, hambúrguer artesanal e queijo.","category":"Hambúrgueres","price":29.9,"old_price":null,"image_url":"/forjadao/assets/burger-1.png","featured":true,"available":true,"sort_order":1,"extras":[{"name":"Queijo extra","price":4},{"name":"Bacon","price":6}]},
+ {"id":102,"name":"Burger especial","description":"Hambúrguer suculento, salada fresca e molho.","category":"Hambúrgueres","price":32.9,"old_price":null,"image_url":"/forjadao/assets/burger-2.png","featured":true,"available":true,"sort_order":2,"extras":[{"name":"Queijo extra","price":4}]},
+ {"id":103,"name":"Cheddar burger","description":"Queijo derretido, carne na chapa e pão macio.","category":"Hambúrgueres","price":27.9,"old_price":null,"image_url":"/forjadao/assets/burger-3.png","featured":false,"available":true,"sort_order":3,"extras":[{"name":"Bacon","price":6}]},
+ {"id":104,"name":"Combo burger e fritas","description":"Hambúrguer artesanal acompanhado de batata frita.","category":"Combos","price":39.9,"old_price":null,"image_url":"/forjadao/assets/combo.png","featured":true,"available":true,"sort_order":4,"extras":[]},
+ {"id":105,"name":"Batata com cheddar","description":"Porção de batatas com cheddar.","category":"Acompanhamentos","price":19.9,"old_price":null,"image_url":"/forjadao/assets/batata.png","featured":false,"available":true,"sort_order":5,"extras":[]},
+ {"id":106,"name":"Anéis de cebola","description":"Porção crocante para acompanhar.","category":"Acompanhamentos","price":17.9,"old_price":null,"image_url":"/forjadao/assets/aneis.png","featured":false,"available":true,"sort_order":6,"extras":[]}
+]
