@@ -290,3 +290,74 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#d90000}
 .hero-copy{display:none!important}
 .hero-caption{background:#fff!important;color:#ad0000!important;opacity:1!important;box-shadow:0 8px 26px #3b000044;text-shadow:none!important;padding:15px 25px!important}
 .hero-photo{object-position:center center}
+
+
+/* HAKIM — revisão integral de contraste, superfícies e hierarquia visual.
+   Aplicado após as regras herdadas do template Forjadão. */
+:root{color-scheme:light;--ink:#211b16;--orange:#e65e00;--paper:#fff9ef;--muted:#61574d;--line:#e9dccc}
+html,body{background:#fff9ef;color:#211b16}
+.menu-section,.category-strip{background:#fff9ef!important;color:#211b16!important}
+.content,.section-heading,.section-heading h1,.product-header,.product-header h2,
+.group-heading,.group-heading h2,.group-heading h3,.highlight-title h2{color:#211b16!important}
+.section-heading>span,.product-header small,.group-heading small,.highlight-title small{color:#b62600!important}
+.section-heading p,.group-heading span,.highlight-title span{color:#685e53!important}
+.category-strip{border-bottom:1px solid #eee1d1}
+.category{background:#fff!important;color:#2f251d!important;border:1px solid #ded0bd!important;box-shadow:none;font-weight:800}
+.category:hover{background:#fff0d5!important;color:#2f251d!important}
+.category.active{background:#ce210a!important;color:#fff!important;border-color:#ce210a!important}
+.category:focus-visible{outline:3px solid #f9ad25;outline-offset:3px}
+.highlight-title{background:transparent!important;border:0!important;padding:0!important;align-items:end}
+.highlight-title h2{color:#211b16!important}
+.highlight-title span{color:#756859!important}
+.feature{background:#85130a!important;border:1px solid #b13522!important;color:#fff!important;box-shadow:0 12px 30px #8c1d161e}
+.feature:after{background:linear-gradient(180deg,rgba(48,8,4,.10) 12%,rgba(38,4,2,.92) 100%)!important}
+.feature .feature-text,.feature .feature-text h3,.feature .feature-text strong{color:#fff!important;text-shadow:0 2px 8px #260300b9}
+.feature .feature-text small{color:#ffd35a!important}
+.item,.product-card,.product-cards .item{background:#fff!important;color:#211b16!important;border:1px solid #e8ddcf!important;box-shadow:0 5px 22px #33220f0d!important}
+.item h3,.item .item-body h3{color:#211b16!important}
+.item p,.item .item-body p{color:#665a50!important}
+.item-price,.item .item-price,.item-bottom strong{color:#b52712!important}
+.item .old-price{color:#766f67!important}
+.item .photo-wrap,.item-photo{background:#ffe4a8}
+.item-label{background:#c5260e!important;color:#fff!important}
+.add-button,.add-to-cart,.checkout-button,.floating-cart{background:#cd260e!important;color:#fff!important;border-color:#cd260e!important}
+.add-button:hover,.add-to-cart:hover,.checkout-button:hover{background:#a91b0a!important}
+.menu-search{background:#fff!important;color:#211b16!important;border:1px solid #ddccba!important}
+.menu-search input,.menu-search .search-field{background:transparent!important;color:#211b16!important;border:0!important}
+.menu-search input::placeholder{color:#776b60!important;opacity:1}
+.floating-cart strong,.floating-cart span{color:#fff!important}
+.drawer,.drawer-head,.cart-items,.checkout-form,.product-dialog,.dialog-content{background:#fff!important;color:#211b16!important}
+.drawer-head{border-bottom:1px solid #e7dbce!important}
+.drawer-head h2,.drawer-head button,.cart-item strong,.cart-item .item-price,.total-row,.total-row strong,
+.checkout-form label,.dialog-content h2,.dialog-content label,.option-line{color:#211b16!important}
+.cart-item p,.dialog-content p,.checkout-form small,.checkout-form .optional,.cep-feedback{color:#665b51!important}
+.cart-item button{color:#b32615!important}
+.checkout-form input,.checkout-form select,.checkout-form textarea,.dialog-content textarea{
+ background:#fff!important;color:#211b16!important;border:1px solid #b7a99b!important;
+ -webkit-text-fill-color:#211b16
+}
+.checkout-form input::placeholder,.checkout-form textarea::placeholder,.dialog-content textarea::placeholder{
+ color:#71665c!important;opacity:1!important;-webkit-text-fill-color:#71665c
+}
+.checkout-form input:focus,.checkout-form select:focus,.checkout-form textarea:focus{
+ outline:2px solid #e7a12a;outline-offset:1px;border-color:#c5260e!important
+}
+.product-dialog .dialog-close{color:#211b16!important}
+#cart-total,#order-total,#delivery-fee-total{color:#211b16!important}
+footer{background:#211b16!important;color:#fff!important}
+footer a{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
+.hero{background:linear-gradient(135deg,#fdba1a 0%,#ef8b00 47%,#cd0909 48%,#a90000 100%)!important}
+.hero-photo{object-fit:cover;object-position:center center;filter:none}
+.hero-shade{background:linear-gradient(180deg,#1000000d 40%,#250000bf 100%)!important}
+.hero-copy{display:none!important}
+.hero-caption{background:#fff!important;color:#a51c0b!important;border:1px solid #ffe1d4;letter-spacing:.01em;
+ box-shadow:0 10px 30px #30000038!important;text-shadow:none!important;font-size:16px!important}
+@media(max-width:650px){
+ .hero{height:100svh;min-height:0}
+ .hero-caption{left:19px;right:19px;max-width:calc(100% - 38px);text-align:center}
+ .highlight-title{padding:0!important}
+ .group-heading h3{color:#211b16!important}
+ .item h3{color:#211b16!important}
+ .item p{color:#665a50!important}
+ .item-price{color:#b52712!important}
+}
