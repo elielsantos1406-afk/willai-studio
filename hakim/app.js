@@ -217,9 +217,9 @@
       }
     }
     const items = [...grouped.values()].map(({item, quantity, total}) => {
-      const lines = [`• *${quantity}x ${item.product.name}* — ${money(total)}`];
-      if (item.extras?.length) lines.push(`   ↳ Adicionais: ${item.extras.map(extra => `${extra.name} (${money(extra.price)})`).join(', ')}`);
-      if (item.note) lines.push(`   ↳ Obs.: ${item.note}`);
+      const lines = [`*${quantity}x ${item.product.name}* — ${money(total)}`];
+      if (item.extras?.length) lines.push(`   + ${item.extras.map(extra => `${extra.name} (${money(extra.price)})`).join(', ')}`);
+      if (item.note) lines.push(`   Obs.: ${item.note}`);
       return lines.join('\n');
     }).join('\n');
     const customer = $('customer-name').value.trim() || 'Não informado';
@@ -227,21 +227,24 @@
     const deliveryPending = isDelivery && fee === null;
     const total = money(sum() + (fee ?? 0));
     const message = [
-      `🔔 *NOVO PEDIDO — ${restaurant.name || 'Restaurante'}*`,
+      '🔔 *NOVO PEDIDO*',
+      `*${restaurant.name || 'Restaurante'}*`,
       '',
-      `👤 *Cliente:* ${customer}`,
-      `📦 *Recebimento:* ${isDelivery ? 'Entrega' : 'Retirada no local'}`,
-      ...(isDelivery ? [`📍 *Endereço:* ${address}`] : []),
       '',
-      '🛒 *ITENS DO PEDIDO*',
+      `*Cliente:* ${customer}`,
+      '',
       items,
       '',
-      '────────────',
-      `💰 *TOTAL${deliveryPending ? ' (sem frete)' : ''}: ${total}*`,
-      ...(isDelivery ? [`🚚 *Taxa de entrega:* ${fee === null ? 'A confirmar' : money(fee)}`] : []),
-      ...(isDelivery && tiers.length ? [`📏 *Distância:* ${$('distance-band').selectedOptions[0]?.textContent || 'A confirmar'}`] : []),
-      `💳 *Pagamento:* ${$('payment').value}`,
-      ...(notes ? [`📝 *Observações:* ${notes}`] : [])
+      `*Total:* ${total}${deliveryPending ? ' (taxa de entrega à parte)' : ''}`,
+      `*Forma de pagamento:* ${$('payment').value}`,
+      ...(notes ? ['', `*Observações:* ${notes}`] : []),
+      '',
+      ...(isDelivery ? [
+        '*Para entrega*',
+        `*Taxa de entrega:* ${fee === null ? 'A confirmar' : money(fee)}`,
+        ...(tiers.length ? [`*Distância:* ${$('distance-band').selectedOptions[0]?.textContent || 'A confirmar'}`] : []),
+        `*Endereço:* ${address}`
+      ] : ['*Retirada no local*'])
     ].join('\n');
     const whatsapp = String(restaurant.whatsapp || '').replace(/\D/g, '');
     if (!/^\d{12,15}$/.test(whatsapp)) return alert('O WhatsApp da Hakim ainda não está configurado corretamente. Avise o restaurante.');
