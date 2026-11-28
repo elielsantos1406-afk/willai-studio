@@ -33,3 +33,23 @@ dialog{max-height:90dvh;overscroll-behavior:contain}
 .primary{background:#d90000}
 .dash-title small{color:#d90000}
 .admin-tabs button.active{border-color:#d90000;color:#242424}
+
+/* Hakim: contraste acessível no painel, inclusive em dispositivos móveis. */
+body,.dashboard,.editor-card,.login-card{color:#24211f}
+.dashboard{background:#fffaf1}
+.panel-heading h2,.product-row strong,.dash-title h1,.editor-card h2,.editor-card h3{color:#24211f!important}
+.product-row,.editor-card,.login-card{background:#fff!important;border-color:#e9dcca!important}
+.product-row small,.editor-card p,.login-card p{color:#625950!important}
+.product-row b{color:#a51e0f!important}
+.product-row button{background:#242424!important;color:#fff!important}
+.admin-tabs button{color:#5c544e!important}
+.admin-tabs button.active{color:#a51e0f!important;border-color:#c5260e!important}
+label{color:#29221d!important;font-size:14px!important}
+input,select,textarea{color:#24211f!important;border-color:#bcae9e!important;background:#fff!important}
+input::placeholder,textarea::placeholder{color:#70675e!important;opacity:1}
+.primary{background:#c5260e!important;color:#fff!important}
+.login-shell{background:linear-gradient(135deg,#a10a07,#d90000 55%,#f28a00)!important}
+.login-card h1{color:#24211f!important}
+.admin-top{background:#242424!important;color:#fff!important}
+.admin-top span{color:#fff!important}
+#logo-preview{background:#fff6e9!important}
