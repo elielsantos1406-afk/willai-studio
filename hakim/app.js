@@ -211,7 +211,7 @@
     const customer=$('customer-name').value.trim()||'Não informado';
     const notes=$('delivery-address').value.trim();
     const message=[
-      `*SIMULAÇÃO DE PEDIDO | ${restaurant.name || 'Cardápio'}*`,
+      `*PEDIDO | ${restaurant.name || 'Cardápio'}*`,
       '',
       `*Cliente:* ${customer}`,
       `*Recebimento:* ${isDelivery?'Entrega':'Retirada no local'}`,
@@ -227,10 +227,11 @@
       `*Pagamento:* ${$('payment').value}`,
       ...(notes?[`*Observações gerais:* ${notes}`]:[]),
       '',
-      '_Prévia demonstrativa: confirme itens e preços com o restaurante. Cardápio por WillAI._'
+      '_Pedido montado no cardápio digital da Hakim. Desenvolvido por WillAI._'
     ].join('\n');
-    // Este cardápio é usado em anúncios da WillAI: nunca enviar pedidos ao estabelecimento.
-    alert('DEMONSTRAÇÃO WILLAI — O pedido foi montado com sucesso!\n\nEste é um modelo de apresentação. Nenhuma mensagem foi enviada à hamburgueria.\n\n' + message.replace(/\*/g, ''));
+    const whatsapp = String(restaurant.whatsapp || '').replace(/\D/g, '');
+    if (!/^\d{12,15}$/.test(whatsapp)) return alert('O WhatsApp da Hakim ainda não está configurado corretamente. Avise o restaurante.');
+    window.location.assign(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`);
   }
   function reveal() {
     const watcher = new IntersectionObserver(entries => entries.forEach(entry => {if(entry.isIntersecting){entry.target.classList.add('visible');watcher.unobserve(entry.target);}}),{threshold:.07});
