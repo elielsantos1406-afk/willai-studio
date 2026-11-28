@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16120e">
+  <meta name="description" content="Hakim — cardápio digital e pedidos pelo WhatsApp.">
+  <title>Hakim — Cardápio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hakim/styles.css?v=5">
+  <script src="/config.js"></script>
+<script src="/hakim/app.js?v=2" defer></script>
+</head>
+<body>
+  <main>
+    <section class="hero" id="inicio" aria-label="Hakim">
+      <img id="hero-photo" class="hero-photo" src="/hakim/assets/hero.png" alt="Hambúrguer da Forjadão">
+      <video id="hero-video" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-shade"></div>
+      <a id="hero-trigger" class="hero-trigger" href="#cardapio" aria-label="Toque para abrir o cardápio">
+        <div class="hero-copy">
+          <img id="hero-logo" src="/hakim/assets/hero.png" alt="Hakim">
+          <span id="hero-eyebrow" class="hero-eyebrow">BEM-VINDO</span>
+          <h1 id="hero-headline">A realeza do sabor.</h1>
+        </div>
+        <img id="hero-product" class="hero-product" alt="Produto em destaque" hidden>
+        <span id="hero-caption" class="hero-caption hero-hint">Toque para ver o cardápio</span>
+      </a>
+    </section>
+    <section class="menu-section" id="cardapio">
+      <div class="content">
+        <div class="section-heading reveal"><span>HAKIM</span><h1>O que vai ser hoje?</h1></div>
+        <div class="category-strip reveal" id="categories" aria-label="Categorias de produtos"></div>
+        <div class="highlight-title reveal" id="featured-title"><div><small>ESCOLHAS DA CASA</small><h2>Mais pedidos</h2></div><span>Os favoritos</span></div>
+        <div id="featured" class="featured reveal"></div>
+        <div class="product-header reveal"><div><small>ESCOLHA O SEU</small><h2 id="category-heading">Cardápio completo</h2></div></div>
+        <label class="menu-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" class="search-field" type="search" placeholder="Buscar um produto" aria-label="Buscar produtos"></label>
+        <div id="products" class="products"></div>
+      </div>
+    </section>
+  </main>
+  <footer><img src="/hakim/assets/hero.png" alt="Hakim"><a href="https://willai.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar site da WillAI">Desenvolvido por WillAI</a></footer>
+  <button class="floating-cart" id="floating-cart" type="button"><span>Sacola</span><strong id="floating-total">R$ 0,00</strong></button>
+  <div class="scrim" id="scrim" hidden></div>
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-name"><button class="dialog-close" id="close-product" aria-label="Fechar">×</button><div id="product-detail"></div></dialog>
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Minha sacola" aria-hidden="true">
+    <div class="drawer-head"><h2>Minha sacola</h2><button id="close-cart" aria-label="Fechar sacola">×</button></div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="checkout-form">
+      <label>Seu nome<input id="customer-name" placeholder="Nome para o pedido" autocomplete="name"></label>
+      <label>Como deseja receber?<select id="fulfillment"><option value="Retirada">Retirar no local</option><option value="Entrega">Receber por entrega</option></select></label>
+      <div id="delivery-fields" hidden>
+        <label id="distance-band-field" hidden>Distância aproximada da entrega<select id="distance-band"><option value="">Selecione a faixa de distância</option></select></label>
+        <small id="distance-band-note" hidden>Distância informada pelo cliente; o restaurante confirmará a taxa.</small>
+        <label>CEP <span class="optional">(opcional)</span><input id="delivery-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></label>
+        <div id="cep-feedback" class="cep-feedback" role="status" aria-live="polite"></div>
+        <label>Rua / avenida<input id="delivery-street" autocomplete="address-line1" placeholder="Nome da rua"></label>
+        <div class="address-grid"><label>Número<input id="delivery-number" placeholder="Número" inputmode="numeric"></label><label>Complemento<input id="delivery-complement" placeholder="Apto, casa..."></label></div>
+        <label>Bairro<input id="delivery-neighborhood" placeholder="Bairro"></label>
+        <div class="address-grid"><label>Cidade<input id="delivery-city" autocomplete="address-level2" placeholder="Cidade"></label><label>UF<input id="delivery-state" maxlength="2" placeholder="UF"></label></div>
+      </div>
+      <label>Observações do pedido<textarea id="delivery-address" rows="2" placeholder="Referência, troco, instruções..."></textarea></label>
+      <label>Pagamento<select id="payment"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label>
+      <div class="total-row"><span>Total dos produtos</span><strong id="cart-total">R$ 0,00</strong></div>
+      <div id="delivery-fee-row" class="total-row" hidden><span>Taxa de entrega</span><strong id="delivery-fee-total">A combinar</strong></div>
+      <div id="order-total-row" class="total-row" hidden><span>Total estimado</span><strong id="order-total">R$ 0,00</strong></div>
+      <button id="checkout-button" class="checkout-button" type="button">Continuar no WhatsApp</button>
+      <small>O envio do pedido é confirmado no WhatsApp.</small>
+    </div>
+  </aside>
+</body>
+</html>
