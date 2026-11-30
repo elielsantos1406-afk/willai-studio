@@ -43,7 +43,7 @@
       try { products = await (await fetch(base + 'products-fallback.json')).json(); }
       catch { products = []; }
     }
-    // A capa permanece no degradê da marca até uma foto/vídeo ser enviado pelo painel.
+    // A foto de capa é configurada pelo painel, com degradê até o cardápio.
     const showCoverPhoto = restaurant.hero_media_type !== 'video' && Boolean(restaurant.hero_url);
     $('hero-photo').style.display = showCoverPhoto ? 'block' : 'none';
     if (showCoverPhoto) $('hero-photo').src = restaurant.hero_url;
