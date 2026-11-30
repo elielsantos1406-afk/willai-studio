@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="Imagem do produto em breve">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0f1"/>
+      <stop offset="1" stop-color="#d8dcdf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#fundo)"/>
+  <circle cx="600" cy="318" r="224" fill="#ffffff" opacity=".18"/>
+  <circle cx="600" cy="318" r="167" fill="none" stroke="#b7bfc4" stroke-width="2" opacity=".38"/>
+  <g fill="none" stroke="#8f9ba2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="515" y="237" width="170" height="124" rx="19"/>
+    <circle cx="644" cy="272" r="13" fill="#9ca8ae" stroke="none"/>
+    <path d="m527 343 47-50 38 34 23-20 38 36"/>
+  </g>
+  <text x="600" y="432" fill="#58636a" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" letter-spacing="4" text-anchor="middle">FOTO EM BREVE</text>
+</svg>

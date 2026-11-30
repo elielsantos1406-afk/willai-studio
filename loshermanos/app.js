@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const money = n => Number(n).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
   const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
-  const fallbackPhoto = '/loshermanos/assets/logo.webp';
+  const fallbackPhoto = '/loshermanos/assets/sem-foto.svg';
   const defaultCover = '';
   const heroVideo = $('hero-video');
   const defaultVideo = '';
