@@ -78,3 +78,13 @@ body{background:#f6f3ee;color:#1d1710}
 #product-editor{background:#fffefa;color:#1d1710}
 #product-editor .dialog-head h2{color:#1d1710}
 .editor-card p{color:#6c6052}
+
+/* Sobrescreve com segurança os antigos !important da identidade Hakim. */
+.login-shell{background:radial-gradient(circle at 62% 10%,#6950287a,transparent 45%),linear-gradient(145deg,#0b0907,#21170c 72%,#110d09)!important}
+.login-card{background:#fffefa!important;color:#241a0e!important;border-color:#dfd1ba!important}
+.login-card img{width:150px!important;height:135px!important;max-height:135px!important;object-fit:contain!important;object-position:center!important;border-radius:14px!important;background:#16110b!important;padding:6px!important}
+.login-card h1{color:#251c10!important}
+.login-card p{color:#615649!important}
+.primary{background:#e2b86c!important;color:#1a1107!important}
+.admin-top{background:#17110b!important;color:#fff6e7!important}
+.admin-top img{object-fit:contain!important;background:transparent!important;padding:0!important}
