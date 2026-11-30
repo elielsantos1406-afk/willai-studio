@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/loshermanos/styles.css?v=lh2">
   <script src="/config.js"></script>
-<script src="/loshermanos/app.js?v=lh3" defer></script>
+<script src="/loshermanos/app.js?v=lh4" defer></script>
 </head>
 <body>
   <main>
@@ -53,6 +53,8 @@
       <div id="delivery-fields" hidden>
         <label id="distance-band-field" hidden>Distância aproximada da entrega<select id="distance-band"><option value="">Selecione a faixa de distância</option></select></label>
         <small id="distance-band-note" hidden>Distância informada pelo cliente; o restaurante confirmará a taxa.</small>
+        <label>CEP <span class="optional">(opcional)</span><input id="delivery-cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-feedback"></label>
+        <div id="cep-feedback" class="cep-feedback" role="status" aria-live="polite"></div>
         <label>Rua / avenida<input id="delivery-street" autocomplete="address-line1" placeholder="Nome da rua"></label>
         <div class="address-grid"><label>Número<input id="delivery-number" placeholder="Número" inputmode="numeric"></label><label>Complemento<input id="delivery-complement" placeholder="Apto, casa..."></label></div>
         <label>Bairro<input id="delivery-neighborhood" placeholder="Bairro"></label>

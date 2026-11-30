@@ -171,6 +171,28 @@
   function openCart(){ $('scrim').hidden=false; $('cart-drawer').classList.add('open'); $('cart-drawer').setAttribute('aria-hidden','false'); }
   function closeCart(){ $('scrim').hidden=true; $('cart-drawer').classList.remove('open'); $('cart-drawer').setAttribute('aria-hidden','true'); }
   function updateFulfillment(){ $('delivery-fields').hidden = $('fulfillment').value !== 'Entrega'; updateOrderTotal(); }
+  async function lookupCep() {
+    const cep = $('delivery-cep').value.replace(/\D/g, '');
+    const status = $('cep-feedback');
+    if (!cep) { status.textContent = ''; return; }
+    if (cep.length !== 8) { status.textContent = 'Digite os 8 números do CEP ou preencha o endereço manualmente.'; return; }
+    status.textContent = 'Buscando endereço...';
+    try {
+      const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`, {signal: AbortSignal.timeout(7000)});
+      if (!response.ok) throw new Error('Consulta indisponível');
+      const address = await response.json();
+      if (address.erro) throw new Error('CEP não encontrado');
+      if ($('delivery-cep').value.replace(/\D/g, '') !== cep) return;
+      $('delivery-street').value = address.logradouro || '';
+      $('delivery-neighborhood').value = address.bairro || '';
+      $('delivery-city').value = address.localidade || '';
+      $('delivery-state').value = address.uf || '';
+      status.textContent = 'Endereço preenchido. Confira e informe o número.';
+    } catch {
+      if ($('delivery-cep').value.replace(/\D/g, '') === cep)
+        status.textContent = 'Não foi possível consultar o CEP. Preencha o endereço manualmente.';
+    }
+  }
   function checkout() {
     if (!cart.length) return alert('Adicione um produto.');
     if (!$('fulfillment').value) return alert('O restaurante ainda não configurou uma forma de recebimento.');
@@ -180,7 +202,7 @@
     const fee = deliveryFee();
     const addr = id => $(id).value.trim();
     if (isDelivery && !['delivery-street', 'delivery-number', 'delivery-neighborhood', 'delivery-city', 'delivery-state'].every(id => addr(id))) return alert('Para entrega, preencha rua, número, bairro, cidade e UF.');
-    const address = isDelivery ? `${addr('delivery-street')}, ${addr('delivery-number')}${addr('delivery-complement') ? ', ' + addr('delivery-complement') : ''} — ${addr('delivery-neighborhood')} — ${addr('delivery-city')}/${addr('delivery-state').toUpperCase()}` : '';
+    const address = isDelivery ? `${addr('delivery-street')}, ${addr('delivery-number')}${addr('delivery-complement') ? ', ' + addr('delivery-complement') : ''} — ${addr('delivery-neighborhood')} — ${addr('delivery-city')}/${addr('delivery-state').toUpperCase()}${addr('delivery-cep') ? ' — CEP ' + addr('delivery-cep') : ''}` : '';
     const grouped = new Map();
     for (const item of cart) {
       const unitPrice = Number(item.price);
@@ -269,5 +291,13 @@
   $('checkout-button').addEventListener('click',checkout);
   $('fulfillment').addEventListener('change',updateFulfillment);
   $('distance-band').addEventListener('change',updateOrderTotal);
+  $('delivery-cep').addEventListener('blur', lookupCep);
+  $('delivery-cep').addEventListener('input', () => {
+    const input = $('delivery-cep');
+    const digits = input.value.replace(/\D/g, '').slice(0, 8);
+    input.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
+    $('cep-feedback').textContent = '';
+    if (digits.length === 8) lookupCep();
+  });
   load();
 })();
